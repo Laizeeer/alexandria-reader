@@ -149,6 +149,22 @@ const rows=`
 Последняя проверка:|Остання перевірка:|Last checked:
 Часть источников недоступна.|Частина джерел недоступна.|Some sources are unavailable.
 Пока не проверено|Ще не перевірено|Not checked yet
+Режим чтения|Режим читання|Reading mode
+Страницы|Сторінки|Pages
+Прокрутка|Прокручування|Scroll
+Поля ·|Поля ·|Margins ·
+Выравнивание|Вирівнювання|Alignment
+По левому краю|За лівим краєм|Left aligned
+По ширине|За шириною|Justified
+Коснись центра текста, чтобы скрыть панели. В режиме страниц коснись края для перелистывания.|Торкнися центру тексту, щоб приховати панелі. У режимі сторінок торкнися краю для гортання.|Tap the center to hide controls. In page mode tap an edge to turn pages.
+Предыдущая страница|Попередня сторінка|Previous page
+Следующая страница|Наступна сторінка|Next page
+Режим фокуса|Режим фокусу|Focus mode
+Заметка|Нотатка|Note
+Обложка|Обкладинка|Cover
+Выбери JPG, PNG или WebP до 5 МБ|Обери JPG, PNG або WebP до 5 МБ|Choose JPG, PNG or WebP up to 5 MB
+Не удалось открыть обложку|Не вдалося відкрити обкладинку|Could not open cover
+Версия 3.0 · Все книги и прогресс хранятся на этом устройстве. При удалении данных сайта они могут быть потеряны.|Версія 3.0 · Усі книги й прогрес зберігаються на цьому пристрої. Після видалення даних сайту вони можуть бути втрачені.|Version 3.0 · All books and progress are stored on this device. Clearing site data may remove them.
 `;
 const dict=Object.fromEntries(rows.trim().split('\n').map(r=>{const [ru,uk,en]=r.split('|');return[ru,{uk,en}]}));
 let uiLang='ru';try{uiLang=localStorage.getItem('alexandria-language')||'ru'}catch{}if(!['ru','uk','en'].includes(uiLang))uiLang='ru';
