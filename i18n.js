@@ -165,6 +165,60 @@ const rows=`
 Выбери JPG, PNG или WebP до 5 МБ|Обери JPG, PNG або WebP до 5 МБ|Choose JPG, PNG or WebP up to 5 MB
 Не удалось открыть обложку|Не вдалося відкрити обкладинку|Could not open cover
 Версия 3.0 · Все книги и прогресс хранятся на этом устройстве. При удалении данных сайта они могут быть потеряны.|Версія 3.0 · Усі книги й прогрес зберігаються на цьому пристрої. Після видалення даних сайту вони можуть бути втрачені.|Version 3.0 · All books and progress are stored on this device. Clearing site data may remove them.
+Выйти из фокуса|Вийти з фокусу|Exit focus
+Инструменты|Інструменти|Tools
+Своя тема|Власна тема|Custom theme
+Лес|Ліс|Forest
+Ночь|Ніч|Night
+Тёплая|Тепла|Warm
+Свой шрифт|Власний шрифт|Custom font
+Импорт своего шрифта (TTF, OTF, WOFF, WOFF2)|Імпорт власного шрифту (TTF, OTF, WOFF, WOFF2)|Import custom font (TTF, OTF, WOFF, WOFF2)
+Шрифт добавлен|Шрифт додано|Font added
+Не удалось загрузить шрифт|Не вдалося завантажити шрифт|Could not load font
+Фон|Тло|Background
+Текст|Текст|Text
+Анимация страниц|Анімація сторінок|Page animation
+Фокус по касанию центра|Фокус дотиком до центру|Center tap focus
+В фокусе всегда видна кнопка выхода. Можно отключить случайное включение фокуса касанием.|У фокусі завжди видно кнопку виходу. Можна вимкнути випадкове ввімкнення фокусу дотиком.|An exit button is always visible in focus mode. Disable center-tap activation if desired.
+Поиск по книге|Пошук у книзі|Search book
+Слово или фраза|Слово або фраза|Word or phrase
+Результаты|Результати|Results
+Цвет выделения|Колір виділення|Highlight color
+Выдели текст внутри одного абзаца|Виділи текст у межах одного абзацу|Select text within one paragraph
+Личный словарь|Особистий словник|Personal dictionary
+Можно сохранить своё определение. Для системного словаря iOS выдели слово и выбери «Найти» в меню выделения.|Можна зберегти власне визначення. Для системного словника iOS виділи слово та вибери «Пошук» у меню виділення.|Save your own definition. For the iOS dictionary, select a word and choose Look Up in the selection menu.
+Слово|Слово|Word
+Определение / перевод|Визначення / переклад|Definition / translation
+Слово сохранено|Слово збережено|Word saved
+Озвучивание|Озвучення|Read aloud
+Озвучивание недоступно|Озвучення недоступне|Speech unavailable
+Язык голоса|Мова голосу|Voice language
+Автоматически|Автоматично|Automatic
+Скорость|Швидкість|Speed
+Читать вслух|Читати вголос|Read aloud
+Остановить|Зупинити|Stop
+Используются голоса устройства. Доступность без интернета зависит от установленных голосов.|Використовуються голоси пристрою. Доступність без інтернету залежить від установлених голосів.|Device voices are used. Offline availability depends on installed voices.
+Оценка (0–5)|Оцінка (0–5)|Rating (0–5)
+Читательский дневник|Читацький щоденник|Reading journal
+＋ Коллекция|＋ Колекція|＋ Collection
+Новая коллекция|Нова колекція|New collection
+Управление коллекциями|Керування колекціями|Manage collections
+Коллекция уже существует или название некорректно|Колекція вже існує або назва некоректна|Collection exists or name is invalid
+Календарь чтения|Календар читання|Reading calendar
+Дней чтения|Днів читання|Reading days
+Минут|Хвилин|Minutes
+Страница|Сторінка|Page
+Импорт PDF|Імпорт PDF|Importing PDF
+PDF-модуль не установлен. Обнови workflow и открой приложение с интернетом.|Модуль PDF не встановлено. Онови workflow і відкрий застосунок з інтернетом.|PDF module missing. Update the workflow and open the app online.
+В PDF нет текстового слоя (скан без OCR)|У PDF немає текстового шару (скан без OCR)|PDF has no text layer (scan without OCR)
+PDF содержит больше 1500 страниц|PDF містить понад 1500 сторінок|PDF exceeds 1500 pages
+Поддерживаются EPUB, FB2, TXT и PDF|Підтримуються EPUB, FB2, TXT і PDF|EPUB, FB2, TXT and PDF are supported
+Добавляй классические романы и ранобэ, которые у тебя уже есть в EPUB, FB2, TXT или PDF.|Додавай класичні романи та ранобе, які вже маєш у EPUB, FB2, TXT або PDF.|Add classics and light novels you already have in EPUB, FB2, TXT or PDF.
+Версия 4.0 · Все книги и прогресс хранятся на этом устройстве. При удалении данных сайта они могут быть потеряны.|Версія 4.0 · Усі книги й прогрес зберігаються на цьому пристрої. Після видалення даних сайту їх можна втратити.|Version 4.0 · All books and progress are stored on this device. Clearing site data may remove them.
+yellow|Жовтий|Yellow
+green|Зелений|Green
+blue|Блакитний|Blue
+pink|Рожевий|Pink
 `;
 const dict=Object.fromEntries(rows.trim().split('\n').map(r=>{const [ru,uk,en]=r.split('|');return[ru,{uk,en}]}));
 let uiLang='ru';try{uiLang=localStorage.getItem('alexandria-language')||'ru'}catch{}if(!['ru','uk','en'].includes(uiLang))uiLang='ru';
