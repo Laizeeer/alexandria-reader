@@ -1,0 +1,8 @@
+{
+  "feeds": [],
+  "providers": [
+    {"name":"RanobeLIB","lang":"ru","mode":"requires-authorized-feed"},
+    {"name":"Бака","lang":"uk","mode":"requires-authorized-feed"},
+    {"name":"Royal Road","lang":"en","mode":"rss"}
+  ]
+}
