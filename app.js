@@ -31,7 +31,7 @@ function filtered(){let a=books.filter(b=>(filter==='Все'||(filter==='Чит�
 function library(){return `${title('Библиотека','Все твои истории в одном месте.')}<div class="toolbar"><input class="search" id="search" placeholder="Название или автор" value="${esc(search)}"><button class="primary" data-import>＋ Добавить</button><select id="sort" class="secondary" aria-label="Сортировка"><option value="recent" ${sort==='recent'?'selected':''}>Недавние</option><option value="title" ${sort==='title'?'selected':''}>По названию</option></select></div><div class="chips">${['Все','Читаю','Прочитано','Избранное',...categories].map(c=>`<button class="chip ${filter===c?'active':''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('')}</div><div id="libraryGrid">${grid(filtered())}</div>`}
 function catalog(){return `${title('Каталог','Найди следующее произведение.')}<div class="hero" style="display:block"><div class="eyebrow">СВОЯ КОЛЛЕКЦИЯ</div><h2 style="font:28px Georgia;margin:12px 0">Импорт из файлов</h2><p class="note">Добавляй классические романы и ранобэ, которые у тебя уже есть в EPUB, FB2, TXT или PDF.</p><button class="primary" data-import>Выбрать файлы →</button></div><div class="section-head"><h2>Открытые библиотеки</h2></div>${[['Викитека','Русскоязычная классика, доступные EPUB','https://ru.wikisource.org/','В'],['Вікіджерела','Українська класика та історичні тексти','https://uk.wikisource.org/','У'],['Project Gutenberg','Мировая классика, бесплатные EPUB','https://www.gutenberg.org/','G'],['Standard Ebooks','Оформленные англоязычные издания общественного достояния','https://standardebooks.org/ebooks','S']].map(([n,d,u,i])=>`<a class="source-card" href="${u}" target="_blank" rel="noopener noreferrer"><span class="source-icon">${i}</span><div><b>${n}</b><small>${d}</small></div><span>↗</span></a>`).join('')}<p class="note">Каталог открывает внешние сайты. Скачай доступную книгу, затем импортируй её из приложения «Файлы». Ранобэ можно добавить из легально полученных файлов.</p>`}
 function marks(){let all=books.flatMap(b=>(b.marks||[]).map(m=>({b,m}))).sort((a,b)=>b.m.date-a.m.date);return `${title('Закладки','Места и мысли, к которым хочется вернуться.')}${all.length?all.map(({b,m})=>`<div class="list-row"><div><b data-user-text>${esc(b.title)}</b><small data-user-text>${esc(b.chapters[m.c]?.title||'')} · ${new Date(m.date).toLocaleDateString(uiLang==='uk'?'uk-UA':uiLang==='en'?'en-US':'ru-RU')}</small>${m.quote?`<p class="quote">${esc(m.quote)}</p>`:''}${m.note?`<p class="note" data-user-text>${esc(m.note)}</p>`:''}<button class="text-button" data-marknote="${esc(b.id)}" data-markid="${esc(m.id)}">Заметка</button></div><button class="secondary" data-markopen="${esc(b.id)}" data-markid="${esc(m.id)}">Читать</button><button class="danger" data-markdel="${esc(b.id)}" data-markid="${esc(m.id)}" aria-label="Удалить закладку">×</button></div>`).join(''):'<div class="empty">Пока нет закладок.<br>Открой книгу и нажми на значок закладки.</div>'}`}
-function profile(){return `${title('Статистика','Маленькие шаги складываются в большую историю.')}${statistics()}<div class="section-head"><h2>Коллекции</h2></div>${categories.map(c=>`<button class="list-row" style="width:100%;text-align:left" data-collection="${esc(c)}"><div><b>${esc(c)}</b><small>${books.filter(b=>b.category===c).length} произведений</small></div><span>→</span></button>`).join('')}<button class="secondary" id="addCollection">＋ Коллекция</button> <button class="secondary" id="manageCollections">Управление коллекциями</button>${calendarHTML()}<div class="section-head"><h2>Настройки</h2></div><label for="uiLanguage">Язык интерфейса</label><select class="secondary" id="uiLanguage"><option value="ru" ${uiLang==='ru'?'selected':''}>Русский</option><option value="uk" ${uiLang==='uk'?'selected':''}>Українська</option><option value="en" ${uiLang==='en'?'selected':''}>English</option></select> <button class="secondary" id="profileSettings">Настройки чтения</button><button class="secondary" data-page="updates">Обновления</button><p class="note">Версия 4.0 · Все книги и прогресс хранятся на этом устройстве. При удалении данных сайта они могут быть потеряны.</p><button class="secondary" id="exportBackup">Скачать резервную копию</button> <button class="secondary" id="importBackup">Восстановить копию</button><input hidden type="file" id="backupInput" accept=".json,application/json">`}
+function profile(){return `${title('Статистика','Маленькие шаги складываются в большую историю.')}${statistics()}<div class="section-head"><h2>Коллекции</h2></div>${categories.map(c=>`<button class="list-row" style="width:100%;text-align:left" data-collection="${esc(c)}"><div><b>${esc(c)}</b><small>${books.filter(b=>b.category===c).length} произведений</small></div><span>→</span></button>`).join('')}<button class="secondary" id="addCollection">＋ Коллекция</button> <button class="secondary" id="manageCollections">Управление коллекциями</button>${calendarHTML()}<div class="section-head"><h2>Настройки</h2></div><label for="uiLanguage">Язык интерфейса</label><select class="secondary" id="uiLanguage"><option value="ru" ${uiLang==='ru'?'selected':''}>Русский</option><option value="uk" ${uiLang==='uk'?'selected':''}>Українська</option><option value="en" ${uiLang==='en'?'selected':''}>English</option></select> <button class="secondary" id="profileSettings">Настройки чтения</button><button class="secondary" data-page="updates">Обновления</button><p class="note">Версия 4.1 · Все книги и прогресс хранятся на этом устройстве. При удалении данных сайта они могут быть потеряны.</p><button class="secondary" id="exportBackup">Скачать резервную копию</button> <button class="secondary" id="importBackup">Восстановить копию</button><input hidden type="file" id="backupInput" accept=".json,application/json">`}
 function render(){nav();$('#view').innerHTML=({home,library,catalog,marks,profile,updates})[page]();if(page==='library'){$('#search').oninput=e=>{search=e.target.value;$('#libraryGrid').innerHTML=grid(filtered());localize($('#libraryGrid'))};$('#sort').onchange=e=>{sort=e.target.value;$('#libraryGrid').innerHTML=grid(filtered());localize($('#libraryGrid'))}}if(page==='updates')bindUpdates();if(page==='profile'){$('#uiLanguage').onchange=e=>setLanguage(e.target.value);$('#profileSettings').onclick=settingsModal;$('#addCollection').onclick=addCollection;$('#manageCollections').onclick=manageCollections;$('#exportBackup').onclick=exportBackup;$('#importBackup').onclick=()=>$('#backupInput').click();$('#backupInput').onchange=restoreBackup}applyLanguage()}
 function go(p){page=p;render();window.scrollTo(0,0)}
 function modal(t,html){$('#modalTitle').textContent=t;$('#modalBody').innerHTML=html;localize($('#modal'));if(!$('#modal').open)$('#modal').showModal()}
@@ -60,14 +60,57 @@ $('#closeReader').onclick=endReader;$('#readerSettings').onclick=settingsModal;$
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;if(d.page)go(d.page);if(d.import!==undefined)$('#fileInput').click();if(d.filter){filter=d.filter;render()}if(d.collection){filter=d.collection;search='';go('library')}if(d.open)openBook(books.find(b=>b.id===d.open));if(d.menu){const b=books.find(b=>b.id===d.menu);if(b)bookMenu(b)}if(d.theme){settings.theme=d.theme;applySettings();$$('.theme-choice').forEach(x=>x.classList.toggle('active',x.dataset.theme===d.theme));if(db)saveSettings()}if(d.chapter!==undefined&&active){stopSpeech();checkpoint();chapter=+d.chapter;closeModal();renderChapter(0)}if(d.markopen){const b=books.find(x=>x.id===d.markopen);if(b)openBook(b,b.marks.find(m=>m.id===d.markid))}if(d.marknote){const b=books.find(x=>x.id===d.marknote),m=b?.marks.find(x=>x.id===d.markid);if(m){modal('Заметка',`<textarea id="markNoteText" rows="5" maxlength="4000">${esc(m.note||'')}</textarea><button class="primary" id="saveMarkNote">Сохранить</button>`);$('#saveMarkNote').onclick=()=>{m.note=$('#markNoteText').value;persist(b);closeModal();render()}}}if(d.markdel){const b=books.find(x=>x.id===d.markdel);if(b){b.marks=b.marks.filter(m=>m.id!==d.markid);persist(b);render()}}});
 let tapStart=null,lastGesture=null;
 const scrollEl=$('#readerScroll');
-function beginGesture(x,y){tapStart={x,y,t:Date.now()};lastGesture=null}
-function endGesture(x,y,cancel=false){if(tapStart)lastGesture={...tapStart,valid:!cancel&&Date.now()-tapStart.t<550&&Math.hypot(x-tapStart.x,y-tapStart.y)<16,end:Date.now()};tapStart=null}
-scrollEl.addEventListener('touchstart',e=>{if(e.touches.length===1)beginGesture(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-scrollEl.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(t)endGesture(t.clientX,t.clientY)},{passive:true});
-scrollEl.addEventListener('touchcancel',()=>endGesture(0,0,true),{passive:true});
-scrollEl.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')beginGesture(e.clientX,e.clientY)},{passive:true});
-scrollEl.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')endGesture(e.clientX,e.clientY)},{passive:true});
-scrollEl.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')endGesture(0,0,true)},{passive:true});
+const gestureControl=t=>t instanceof Element&&t.closest('button,a,input,select,textarea,[contenteditable]');
+const hasSelection=()=>!!window.getSelection()?.toString().trim();
+function beginGesture(x,y,kind,id=null){
+  tapStart={x,y,t:Date.now(),kind,id,book:active,chapter,mode:settings.mode,axis:null};
+  lastGesture=null;
+}
+function endGesture(x,y,cancel=false){
+  const g=tapStart;tapStart=null;
+  if(!g)return;
+  lastGesture={...g,valid:!cancel&&!g.axis&&Date.now()-g.t<550&&Math.hypot(x-g.x,y-g.y)<16,end:Date.now()};
+}
+function cancelGesture(){endGesture(0,0,true)}
+function gestureAxis(g,x,y){
+  const dx=Math.abs(x-g.x),dy=Math.abs(y-g.y);
+  if(!g.axis&&Math.max(dx,dy)>=12){
+    if(Date.now()-g.t>500||hasSelection())g.axis='blocked';
+    else if(dx>dy*1.3)g.axis='horizontal';
+    else if(dy>dx*1.15)g.axis='vertical';
+  }
+  return g.axis;
+}
+scrollEl.addEventListener('touchstart',e=>{
+  if(!active||e.touches.length!==1||gestureControl(e.target)||hasSelection()){
+    cancelGesture();return;
+  }
+  const t=e.touches[0];beginGesture(t.clientX,t.clientY,'touch',t.identifier);
+},{passive:true});
+scrollEl.addEventListener('touchmove',e=>{
+  const g=tapStart;if(!g||g.kind!=='touch')return;
+  if(e.touches.length!==1||g.book!==active||g.chapter!==chapter||g.mode!==settings.mode){cancelGesture();return;}
+  const t=e.touches[0];if(t.identifier!==g.id){cancelGesture();return;}
+  const axis=gestureAxis(g,t.clientX,t.clientY);
+  if(axis==='horizontal'&&g.mode==='pages'&&!hasSelection()&&e.cancelable)e.preventDefault();
+},{passive:false});
+scrollEl.addEventListener('touchend',e=>{
+  const g=tapStart;if(!g||g.kind!=='touch')return;
+  const t=Array.from(e.changedTouches).find(t=>t.identifier===g.id);
+  if(!t||e.touches.length){cancelGesture();return;}
+  const dx=t.clientX-g.x,dy=t.clientY-g.y;
+  const axis=gestureAxis(g,t.clientX,t.clientY);
+  const same=g.book===active&&g.chapter===chapter&&g.mode===settings.mode;
+  const horizontal=same&&g.mode==='pages'&&axis==='horizontal'&&!hasSelection();
+  const swipe=horizontal&&Math.abs(dx)>=Math.max(38,Math.min(65,scrollEl.clientWidth*.12))&&Math.abs(dx)>Math.abs(dy)*1.3;
+  endGesture(t.clientX,t.clientY,!same||horizontal);
+  if(horizontal&&e.cancelable)e.preventDefault();
+  if(swipe){clearTimeout(scrollTimer);turnPage(dx<0?1:-1);}
+},{passive:false});
+scrollEl.addEventListener('touchcancel',cancelGesture,{passive:true});
+scrollEl.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&e.isPrimary&&e.button===0&&!gestureControl(e.target))beginGesture(e.clientX,e.clientY,'pointer')},{passive:true});
+scrollEl.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'&&tapStart?.kind==='pointer')endGesture(e.clientX,e.clientY)},{passive:true});
+scrollEl.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch'&&tapStart?.kind==='pointer')cancelGesture()},{passive:true});
 scrollEl.addEventListener('click',e=>{if(!active||e.target.closest('button,a')||window.getSelection()?.toString())return;if(lastGesture&&Date.now()-lastGesture.end<1000&&!lastGesture.valid)return;const r=scrollEl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(settings.mode==='pages'&&x<.24)turnPage(-1);else if(settings.mode==='pages'&&x>.76)turnPage(1);else if(x>=.24&&x<=.76&&(settings.focusTap||$('#reader').classList.contains('focus-mode')))toggleFocus()});
 $('#readerScroll').addEventListener('scrollend',()=>{if(active&&settings.mode==='pages'&&!restore){const m=pageMetrics();m.e.scrollLeft=Math.min(m.max,m.index*m.stride);checkpoint()}},{passive:true});
 document.addEventListener('keydown',e=>{if(!active||$('#modal').open||e.target.closest('input,select,textarea'))return;if(e.key==='Escape'){if($('#reader').classList.contains('focus-mode'))setFocus(false);else endReader();return}if(settings.mode==='pages'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turnPage(e.key==='ArrowRight'?1:-1)}});
