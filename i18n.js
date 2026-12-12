@@ -214,7 +214,7 @@ PDF-модуль не установлен. Обнови workflow и откро�
 PDF содержит больше 1500 страниц|PDF містить понад 1500 сторінок|PDF exceeds 1500 pages
 Поддерживаются EPUB, FB2, TXT и PDF|Підтримуються EPUB, FB2, TXT і PDF|EPUB, FB2, TXT and PDF are supported
 Добавляй классические романы и ранобэ, которые у тебя уже есть в EPUB, FB2, TXT или PDF.|Додавай класичні романи та ранобе, які вже маєш у EPUB, FB2, TXT або PDF.|Add classics and light novels you already have in EPUB, FB2, TXT or PDF.
-Версия 4.1 · Все книги и прогресс хранятся на этом устройстве. При удалении данных сайта они могут быть потеряны.|Версія 4.1 · Усі книги й прогрес зберігаються на цьому пристрої. Після видалення даних сайту їх можна втратити.|Version 4.1 · All books and progress are stored on this device. Clearing site data may remove them.
+Версия 4.2 · Все книги и прогресс хранятся на этом устройстве. При удалении данных сайта они могут быть потеряны.|Версія 4.2 · Усі книги й прогрес зберігаються на цьому пристрої. Після видалення даних сайту їх можна втратити.|Version 4.2 · All books and progress are stored on this device. Clearing site data may remove them.
 yellow|Жовтий|Yellow
 green|Зелений|Green
 blue|Блакитний|Blue
